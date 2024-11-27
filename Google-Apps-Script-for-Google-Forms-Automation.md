@@ -1,33 +1,45 @@
+# gForm's checkerbox automatic update using Google Apps Script
+Assume the following question from a Google Form: "Which role are you applying for?".
+
+
+## Purpose
+My goal is 
+
 ## Implementation
 1. Create a Google Sheet, "OpenRolesDoc" for example, and add a column Open Role. 
 
 
 
-
+## Full Code
 ```javascript
 function updateFormOptions() {
-  // 1. Open the Google Sheet and read the Open Role column
+  // OpenRoles column value
+  const column = 'A';
+  // read the OpenRole column from the google sheet
   const sheet = SpreadsheetApp.getActiveSpreadsheet();
-  const data = sheet.getSheetByName('OpenRoles'); // your sheet name
-  const roles = data.getRange('A2:A').getValues() // Assuming Open Role is in column A, starting from A2
+  // get sheet name
+  const data = sheet.getSheetByName('OpenRoles');
+  const roles = data.getRange('A2:'+column).getValues() 
                     .flat()
                     .filter(role => role); // Filter out empty cells
 
-  // 2. Open the Google Form
-  const formId = "1W6yr7DYIIkiGV3hpqYeTKC4HC9Y1tX3KEMulRlhIhgM"; // your Google Form ID located in https://docs.google.com/forms/d/thisIsTheFormID/edit
+  // get the google form
+  // gForm ID located in https://docs.google.com/forms/d/thisIsTheFormID/edit
+  const formId = "1W6yr7DYIIkiGV3hpqYeTKC4HC9Y1tX3KEMulRlhIhgM";
   const form = FormApp.openById(formId);
 
-  // 3. Locate the question to update
+  // get the question to update
+  const questionTitle = "Which role are you applying for?";
   const item = form.getItems(FormApp.ItemType.CHECKBOX ) 
-                   .find(i => i.getTitle() === "Which role are you applying for?"); // your question title
+                   .find(i => i.getTitle() === questionTitle ); 
 
   if (!item) {
-    throw new Error("Question titled 'Which role are you applying for?' not found in the form!");
+    throw new Error("Question titled " + questionTitle + " not found in the form!");
   }
 
   const question = item.asCheckboxItem(); 
 
-  // 4. Update the options
+  // update checkerbox in the form
   question.setChoiceValues(roles);
 }
 ```
