@@ -1,6 +1,9 @@
 # gForm's checkerbox automatic update using Google Apps Script
-Assume the following question from a Google Form: "Which role are you applying for?".
+Assume the following question from a Google Form: 
 
+_"Which role are you applying for?"_
+
+Usually, we set the type to `Short Answer`but this can lead to inconsistency because the candidate enters the answer (which can be production assistant, PA, ...). Therefore, we could set the type to `Checkerbox`. 
 
 ## Purpose
 My goal is 
