@@ -1,3 +1,9 @@
+## Implementation
+1. Create a Google Sheet, "OpenRolesDoc" for example, and add a column Open Role. 
+
+
+
+
 ```javascript
 function updateFormOptions() {
   // 1. Open the Google Sheet and read the Open Role column
