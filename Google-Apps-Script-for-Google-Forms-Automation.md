@@ -3,7 +3,7 @@ Assume the following question from a Google Form:
 
 _"Which role are you applying for?"_
 
-Usually, we set the type to `Short Answer`but this can lead to inconsistency because the candidate enters the answer (which can be production assistant, PA, ...). Therefore, we could set the type to `Checkerbox`. 
+Usually, we set the type to `Short Answer`, but this can lead to inconsistency because candidates might enter answers in different formats (e.g., _production assistant_, _PA_, etc.). What about using a `Checkerbox` type instead? In this case, candidates must choose from the available options. However, the team would need to manually update the Google Form whenever open roles change. This is where scripting comes in handy!
 
 ## Purpose
 My goal is 
