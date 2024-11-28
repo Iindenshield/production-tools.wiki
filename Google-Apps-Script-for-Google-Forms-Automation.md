@@ -3,15 +3,19 @@ Assume the following question from a Google Form:
 
 _"Which role are you applying for?"_
 
-Usually, we set the type to `Short Answer`, but this can lead to inconsistency because candidates might enter answers in different formats (e.g., _production assistant_, _PA_, etc.). What about using a `Checkerbox` type instead? In this case, candidates must choose from the available options. However, the team would need to manually update the Google Form whenever open roles change. This is where scripting comes in handy!
+Usually, we set the type to `Short Answer`, but this can lead to inconsistency because candidates might enter answers in different formats (e.g., _production assistant_, _PA_, etc.). What about using a `Checkerbox` type instead? In this case, candidates must choose from the available options. However, the team would need to manually update the Google Form whenever open roles change. 
+
+This is where scripting comes in handy!
 
 ## Purpose
-My goal is 
+My goal is to show how scripting can be easily used in Google Forms, improving user experience, and optimize team workflows.
 
 ## Implementation
 1. Create a Google Sheet, "OpenRolesDoc" for example, and add a column Open Role. 
 
 
+## Wrapping Up
+Including scripting in a pipeline might seem complicated at first, and a manual solution may appear more practical and faster. However, we can create a user interface (UI) to make the script both usable and customizable, even without coding knowledge. Indeed, developing a set of customized Production Pipeline Tools with a UI could significantly benefit the team.
 
 ## Full Code
 ```javascript
