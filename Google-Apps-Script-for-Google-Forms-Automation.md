@@ -11,13 +11,22 @@ This is where scripting comes in handy!
 My goal is to show how scripting can be easily used in Google Forms, improving user experience, and optimize team workflows.
 
 ## Implementation
-1. Create a Google Sheet, "OpenRolesDoc" for example, and add a column Open Role. 
+1. In the Google Form, create the checkerbox question `"Which role are you applying for?"`:
 
+FOTO
 
-## Wrapping Up
-Including scripting in a pipeline might seem complicated at first, and a manual solution may appear more practical and faster. However, we can create a user interface (UI) to make the script both usable and customizable, even without coding knowledge. Indeed, developing a set of customized Production Pipeline Tools with a UI could significantly benefit the team.
+2. Create a Google Sheet, "OpenRolesDoc" for example, add a column named `Open Role`, and list all roles there: 
 
-## Full Code
+|  | A |
+| ------------- | ------------- |
+| 1  | Production Assistant |
+| 2  | Storyboard Artist |
+| 3  | FX Supervisor |
+
+Now, rename the sheet "OpenRoles". 
+
+3. From the Google Sheet, go to **Extensions > Apps Script** then create a new project. Open the editor and write this code:
+
 ```javascript
 function updateFormOptions() {
   // OpenRoles column value
@@ -28,7 +37,7 @@ function updateFormOptions() {
   const data = sheet.getSheetByName('OpenRoles');
   const roles = data.getRange('A2:'+column).getValues() 
                     .flat()
-                    .filter(role => role); // Filter out empty cells
+                    .filter(role => role); // Filter out empty cells and ensures duplicates are removed
 
   // get the google form
   // gForm ID located in https://docs.google.com/forms/d/thisIsTheFormID/edit
@@ -50,3 +59,11 @@ function updateFormOptions() {
   question.setChoiceValues(roles);
 }
 ```
+
+4. Save the script and click the play ▶️ button to run it. Check logs for any issue.
+Now, to ensure the options update automatically whenever the Sheet changes, set up a trigger: In the Apps Script editor, go to **Triggers > Add Trigger** and set the function to `updateFormOptions` and the event type to `On edit`.
+
+Now, `"Which role are you applying for?"` question's options in the Google Form will automatically updated whenever the values in the "Open Role" column of the Google Sheet change.
+
+## Wrapping Up
+Including scripting in a pipeline might seem complicated at first, and a manual solution may appear more practical and faster. However, we can create a user interface (UI) to make the script both usable and customizable, even without coding knowledge. Indeed, developing a set of customized Production Pipeline Tools with a UI could significantly benefit the team.
